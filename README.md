@@ -25,7 +25,7 @@ flowchart LR
 
 1. Einen privaten Hyper-V-Switch anlegen. Beide VMs mit diesem Switch verbinden. Eine Windows-11-Edition mit Unterstützung für den Domänenbeitritt verwenden.
 2. `DC01` benennen und IPv4 statisch konfigurieren. AD DS installieren und eine neue Gesamtstruktur für `corp.example.test` mit DNS erstellen. Nach dem Neustart den DNS-Client von DC01 auf `10.77.10.10` prüfen.
-3. DHCP installieren, den Server in Active Directory autorisieren und den Bereich mit den oben genannten Werten aktivieren.
+3. Die DHCP-Serverrolle auf `DC01` installieren und den Server in Active Directory autorisieren. In einer administrativen PowerShell mit `Get-DhcpServerInDC` prüfen, ob `DC01` mit der Adresse `10.77.10.10` aufgeführt ist. In der DHCP-Konsole den IPv4-Bereich `10.77.10.0/24` mit dem Pool aus der Tabelle anlegen. Unter den Bereichsoptionen DNS-Server (006) und DNS-Domänenname (015) konfigurieren, die Routeroption (003) für das isolierte Netz leer lassen und den Bereich aktivieren.
 4. Die OUs, das Testkonto sowie die globale Sicherheitsgruppe anlegen und das Testkonto der Gruppe hinzufügen. Ein eigenes Testkennwort vergeben.
 5. Auf `CL01` IPv4 und DNS per DHCP beziehen, den Bezug der Adresse bestätigen und den Client zur Domäne hinzufügen. Nach dem Neustart das Computerobjekt aus dem Standardcontainer in die OU `Clients` verschieben.
 6. Ein GPO namens `LAB-CL01-Sitzung` mit der OU `Clients` verknüpfen. Unter Computerkonfiguration → Windows-Einstellungen → Sicherheitseinstellungen → Lokale Richtlinien → Sicherheitsoptionen die Einstellung „Interaktive Anmeldung: Inaktivitätsgrenze des Computers“ auf 600 Sekunden setzen. Das GPO nur für den Laborclient verwenden.
